@@ -2174,5 +2174,29 @@ Message: ${fd.get('message')}`);
         });
       });
     </script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDUX5nUfKpCQBcS9_TONbQvIn-Uq5HD6hA",
+        authDomain: "the-vault-91a3e.firebaseapp.com",
+        databaseURL: "https://the-vault-91a3e-default-rtdb.firebaseio.com",
+        projectId: "the-vault-91a3e",
+        storageBucket: "the-vault-91a3e.firebasestorage.app",
+        messagingSenderId: "1056105114902",
+        appId: "1:1056105114902:web:61357c2521a249af407437",
+        measurementId: "G-86DCDBK1SW"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      isSupported()
+        .then((supported) => {
+          if (supported) {
+            getAnalytics(app);
+          }
+        })
+        .catch(() => {});
+    </script>
   </body>
 </html>
